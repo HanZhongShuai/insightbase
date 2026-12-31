@@ -17,6 +17,19 @@
 - 评测集覆盖检索与生成指标，并接入回归测试
 - Docker / CI / 部署 / trace
 
+## 本地环境与 API 连通性检查
+
+`.env` 已被 `.gitignore` 忽略；不要提交密钥或把密钥贴到聊天里。
+
+```bash
+cd github/projects/insightbase
+cp .env.example .env
+# 编辑 .env：填入 DeepSeek / 百炼的真实 key、百炼业务空间 Base URL 和模型 ID
+python3 scripts/check_providers.py
+```
+
+脚本只打印调用状态、耗时和简短回复，不会打印密钥。百炼 API Key 按地域绑定；请使用北京地域 Key 与对应 Base URL，并以百炼控制台显示的模型 ID 为准。
+
 **本项目不会使用任何公司数据或用户数据。**
 
 作品集：[hanzhongshuai.github.io/ai](https://hanzhongshuai.github.io/ai/)
