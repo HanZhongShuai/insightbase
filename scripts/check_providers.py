@@ -89,6 +89,10 @@ def main() -> int:
             print(f"[{name}] SKIP: model is not set")
             ok = False
             continue
+        if provider["model"].isdigit():
+            print(f"[{name}] SKIP: numeric value {provider['model']} looks like a model code, not a model ID; use a string such as qwen4-max")
+            ok = False
+            continue
         if "cn-beijing.maas.aliyuncs.com" in provider["base"] and "<" in provider["base"]:
             print(f"[{name}] SKIP: replace <WorkspaceId> in base URL")
             ok = False
@@ -106,6 +110,8 @@ def main() -> int:
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
             print(f"[{name}] FAIL HTTP {exc.code}: {detail}")
+            if exc.code == 404 and "model_not_found" in detail:
+                print(f"[{name}] Hint: use the model string ID from the provider's model list (for example qwen4-max), not a numeric model code.")
             ok = False
         except Exception as exc:  # network / JSON / timeout
             print(f"[{name}] FAIL {type(exc).__name__}: {str(exc)[:200]}")

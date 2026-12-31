@@ -30,6 +30,9 @@ python3 scripts/check_providers.py
 
 脚本只打印调用状态、耗时和简短回复，不会打印密钥。百炼 API Key 按地域绑定；请使用北京地域 Key 与对应 Base URL，并以百炼控制台显示的模型 ID 为准。
 
+> 只编辑 `.env`，不要把自己的真实 Key 填进受 Git 跟踪的 `.env.example`。  
+> 百炼的 `model` 参数要填字符串模型 ID（如 `qwen4-max` 或 `qwen3.8-flash`），不要填控制台的数字编号；数字编号会返回 `404 model_not_found`。
+
 **本项目不会使用任何公司数据或用户数据。**
 
 作品集：[hanzhongshuai.github.io/ai](https://hanzhongshuai.github.io/ai/)
